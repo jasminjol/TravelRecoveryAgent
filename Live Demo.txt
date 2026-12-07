@@ -1,0 +1,43 @@
+Live Demo
+==========
+
+Start Docker:
+docker compose up --build
+
+Open Swagger UI: http://localhost:8000/docs
+
+POST /events/flight-delay
+{
+  "event_id": "evt_interview_1",
+  "flight_id": "UA100",
+  "delay_minutes": 120,
+  "traveler_id": "trav_001"
+}
+
+Expected result:
+Status: OPTIONS_PRESENTED
+Two validated replacement options
+Claude-generated explanation of price, airline, stops, and arrival time
+A case_id
+Approve an option using POST /cases/{case_id}/approve:
+{
+  "option_id": "opt_A"
+}
+
+Expected result:
+{
+  "status": "BOOKED"
+}
+
+Repeat the same approval request.
+Expected result:
+Same transaction_id
+"idempotent_replay": true
+No duplicate booking
+Open GET /cases/{case_id} to show the persisted case and booking state.
+
+
+Remove the Anthropic key to demonstrate the deterministic fallback explanation.
+
+Stop the demo afterward:
+docker compose down
